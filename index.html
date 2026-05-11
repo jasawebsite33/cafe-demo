@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F0D0B">
+
+<title>Midnight Roast — Slow Brew. Deep Thoughts. | Late-Night Cafe Kemang</title>
+<meta name="description" content="Late-night cafe sanctuary in Kemang, Jakarta. Specialty coffee, open 24/7, designed for creators, writers, and curious minds. Reserve your table now.">
+<meta name="keywords" content="cafe kemang, coffee shop jakarta, 24 jam, specialty coffee, late night cafe, midnight roast">
+<meta name="author" content="Midnight Roast">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://midnight-roast.netlify.app/">
+<meta property="og:title" content="Midnight Roast — Slow Brew. Deep Thoughts.">
+<meta property="og:description" content="Your late-night sanctuary in Kemang. Specialty coffee meets atmospheric ambience, open 24/7.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&q=80">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="id_ID">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://midnight-roast.netlify.app/">
+<meta name="twitter:title" content="Midnight Roast — Slow Brew. Deep Thoughts.">
+<meta name="twitter:description" content="Late-night cafe sanctuary in Kemang. Specialty coffee, open 24/7.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&q=80">
+
+<!-- Canonical -->
+<link rel="canonical" href="https://midnight-roast.netlify.app/">
+
+<!-- Favicon (SVG inline biar gak butuh file) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E☕%3C/text%3E%3C/svg%3E">
+
+<!-- Schema.org for Local Business -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "Midnight Roast",
+  "image": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&q=80",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jl. Kemang Raya No. 23",
+    "addressLocality": "Jakarta Selatan",
+    "postalCode": "12730",
+    "addressCountry": "ID"
+  },
+  "telephone": "+6281234567890",
+  "openingHours": "Mo-Su 00:00-23:59",
+  "priceRange": "$$",
+  "servesCuisine": "Coffee, Pastry, Light Meals"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+
+<!-- Preload hero image untuk LCP -->
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1920&q=80">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.42/bundled/lenis.min.js" defer></script>
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  
+  :root {
+    --bg-primary: #0F0D0B;
+    --bg-secondary: #1A1612;
+    --bg-tertiary: #2D2823;
+    --accent-gold: #D4A857;
+    --accent-amber: #B8893D;
+    --text-primary: #E8DCC4;
+    --text-secondary: #B8A88C; /* IMPROVED: lebih kontras dari A89880 */
+    --text-muted: #8A7A60; /* IMPROVED: lebih kontras dari 6B5D47 */
+  }
+  
+  /* Skip to content for accessibility */
+  .skip-to-content {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--accent-gold);
+    color: var(--bg-primary);
+    padding: 12px 24px;
+    z-index: 100000;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 0 0 12px 0;
+  }
+  .skip-to-content:focus {
+    left: 0;
+  }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    cursor: none;
+  }
+  
+  /* Focus visible untuk keyboard navigation */
+  *:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+  
+  /* CURSOR */
+  .cursor-dot {
+    position: fixed; width: 8px; height: 8px;
+    background: var(--accent-gold); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%); transition: transform 0.1s;
+    mix-blend-mode: difference;
+  }
+  .cursor-glow {
+    position: fixed; width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 168, 87, 0.15) 0%, transparent 60%);
+    pointer-events: none; z-index: 1;
+    transform: translate(-50%, -50%); transition: opacity 0.3s;
+  }
+  
+  /* LOADER */
+  .loader {
+    position: fixed; inset: 0; background: var(--bg-primary);
+    z-index: 99999; display: flex; align-items: center; justify-content: center;
+    transition: opacity 0.8s, visibility 0.8s;
+  }
+  .loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-content { text-align: center; }
+  .loader-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; font-style: italic;
+    color: var(--accent-gold); margin-bottom: 1rem;
+    animation: pulseGold 2s ease-in-out infinite;
+  }
+  .loader-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 0.3em;
+    color: var(--text-secondary);
+  }
+  @keyframes pulseGold {
+    0%, 100% { opacity: 1; text-shadow: 0 0 40px rgba(212, 168, 87, 0.5); }
+    50% { opacity: 0.7; text-shadow: 0 0 80px rgba(212, 168, 87, 0.8); }
+  }
+  
+  /* SCROLL PROGRESS */
+  .scroll-progress {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent-gold), var(--accent-amber));
+    z-index: 9998; transition: width 0.1s;
+    box-shadow: 0 0 10px var(--accent-gold);
+    width: 0;
+  }
+  
+  /* PARTICLES */
+  .particles { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .particle {
+    position: absolute; width: 3px; height: 3px;
+    background: var(--accent-gold); border-radius: 50%; opacity: 0;
+    animation: float-particle 15s infinite linear;
+    box-shadow: 0 0 6px var(--accent-gold);
+  }
+  @keyframes float-particle {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.6; } 90% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) translateX(100px); opacity: 0; }
+  }
+  
+  /* NAVBAR */
+  .navbar {
+    position: fixed; top: 20px; left: 50%;
+    transform: translateX(-50%); z-index: 1000;
+    background: rgba(15, 13, 11, 0.7);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(212, 168, 87, 0.15);
+    border-radius: 9999px;
+    padding: 8px 12px 8px 24px;
+    display: flex; align-items: center; gap: 32px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(212, 168, 87, 0.1);
+    transition: all 0.4s;
+  }
+  .navbar:hover {
+    box-shadow: 0 12px 48px rgba(212, 168, 87, 0.2), inset 0 1px 0 rgba(212, 168, 87, 0.2);
+    border-color: rgba(212, 168, 87, 0.3);
+  }
+  .navbar-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-style: italic;
+    color: var(--accent-gold); font-weight: 600;
+  }
+  .navbar-menu { display: flex; gap: 24px; font-size: 0.875rem; color: var(--text-secondary); }
+  .navbar-menu a { text-decoration: none; color: inherit; transition: color 0.3s; }
+  .navbar-menu a:hover { color: var(--accent-gold); }
+  .navbar-cta {
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+    color: var(--bg-primary); padding: 8px 20px;
+    border-radius: 9999px; font-size: 0.875rem; font-weight: 600;
+    text-decoration: none; transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(212, 168, 87, 0.3);
+  }
+  .navbar-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(212, 168, 87, 0.5); }
+  
+  /* HERO */
+  .hero {
+    min-height: 100vh; position: relative;
+    display: flex; align-items: center; overflow: hidden;
+    background: var(--bg-primary);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(90deg, var(--bg-primary) 0%, rgba(15, 13, 11, 0.85) 40%, rgba(15, 13, 11, 0.5) 100%),
+      url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1920&q=80');
+    background-size: cover; background-position: center;
+    z-index: 1;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse at 70% 50%, rgba(212, 168, 87, 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 30% 70%, rgba(184, 137, 61, 0.1) 0%, transparent 50%);
+    z-index: 2;
+  }
+  .hero-content { position: relative; z-index: 10; max-width: 700px; padding: 0 5%; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: rgba(212, 168, 87, 0.1);
+    border: 1px solid rgba(212, 168, 87, 0.2);
+    padding: 8px 20px; border-radius: 9999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 0.1em;
+    color: var(--accent-gold); backdrop-filter: blur(20px);
+  }
+  .hero-badge .live-dot {
+    width: 8px; height: 8px;
+    background: var(--accent-gold); border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-gold);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    line-height: 0.95; font-weight: 500;
+    margin: 24px 0; color: var(--text-primary);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  }
+  .hero-title .italic-gold {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-subtitle {
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    color: var(--text-secondary); max-width: 480px;
+    line-height: 1.7; margin-bottom: 40px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  }
+  .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+  
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+    color: var(--bg-primary); padding: 16px 32px;
+    border-radius: 9999px; font-weight: 600;
+    font-size: 0.875rem; letter-spacing: 0.05em;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 8px 30px rgba(212, 168, 87, 0.3);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(212, 168, 87, 0.5); }
+  
+  .btn-secondary {
+    background: rgba(15, 13, 11, 0.5);
+    border: 1px solid rgba(212, 168, 87, 0.3);
+    color: var(--text-primary); padding: 16px 32px;
+    border-radius: 9999px; font-weight: 600;
+    font-size: 0.875rem; letter-spacing: 0.05em;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.3s; backdrop-filter: blur(20px);
+  }
+  .btn-secondary:hover { background: rgba(212, 168, 87, 0.15); border-color: var(--accent-gold); }
+  
+  .time-display {
+    position: absolute; bottom: 40px; right: 5%;
+    z-index: 10; text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(15, 13, 11, 0.6);
+    padding: 16px 24px; border-radius: 16px;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(212, 168, 87, 0.2);
+  }
+  .time-label {
+    font-size: 0.7rem; color: var(--text-muted);
+    letter-spacing: 0.2em; text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .time-value {
+    font-size: 2rem; color: var(--accent-gold);
+    text-shadow: 0 0 20px rgba(212, 168, 87, 0.4);
+  }
+  .time-status { font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px; }
+  .time-status .open-dot {
+    display: inline-block; width: 8px; height: 8px;
+    background: #4ADE80; border-radius: 50%; margin-right: 6px;
+    box-shadow: 0 0 8px #4ADE80; animation: pulse 2s infinite;
+  }
+  
+  /* SECTIONS */
+  section { padding: 120px 5%; position: relative; }
+  .container { max-width: 1400px; margin: 0 auto; }
+  .section-header { text-align: center; max-width: 700px; margin: 0 auto 64px; }
+  
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--accent-gold);
+    margin-bottom: 16px; display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid rgba(212, 168, 87, 0.3);
+    border-radius: 9999px;
+    background: rgba(212, 168, 87, 0.05);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.1; font-weight: 500; margin-bottom: 24px;
+  }
+  .section-title .italic-gold { font-style: italic; color: var(--accent-gold); }
+  .section-subtitle {
+    color: var(--text-secondary); font-size: 1.125rem;
+    max-width: 600px; line-height: 1.7; margin: 0 auto;
+  }
+  
+  /* STORY */
+  .story-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  
+  .story-image {
+    aspect-ratio: 4/5;
+    border-radius: 16px;
+    border: 1px solid rgba(212, 168, 87, 0.2);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+    position: relative;
+    overflow: hidden;
+    transform: perspective(1000px) rotateY(-5deg);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80');
+    background-size: cover;
+    background-position: center;
+    animation: floatStoryImage 6s ease-in-out infinite;
+    cursor: none;
+  }
+  
+  @keyframes floatStoryImage {
+    0%, 100% { 
+      transform: perspective(1000px) rotateY(-5deg) translateY(0);
+    }
+    50% { 
+      transform: perspective(1000px) rotateY(-5deg) translateY(-15px);
+    }
+  }
+  
+  .story-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(15, 13, 11, 0.4) 100%);
+    transition: opacity 0.6s;
+  }
+  
+  .story-image:hover {
+    animation-play-state: paused;
+    transform: perspective(1000px) rotateY(0deg) translateY(-20px) scale(1.02);
+    border-color: var(--accent-gold);
+    box-shadow: 
+      0 40px 100px rgba(212, 168, 87, 0.3),
+      0 0 60px rgba(212, 168, 87, 0.2);
+  }
+  
+  .story-image:hover::after {
+    opacity: 0.6;
+  }
+  
+  .quote-block {
+    border-left: 2px solid var(--accent-gold);
+    padding: 24px 32px; margin: 32px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-style: italic;
+    color: var(--text-primary);
+    background: rgba(212, 168, 87, 0.03);
+    border-radius: 0 12px 12px 0;
+  }
+  .quote-author {
+    font-size: 0.9rem; color: var(--text-muted);
+    margin-top: 12px; font-style: normal;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .story-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 32px; margin-top: 48px; padding-top: 48px;
+    border-top: 1px solid rgba(212, 168, 87, 0.15);
+  }
+  .stat-item { text-align: left; }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; color: var(--accent-gold);
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 0.75rem; color: var(--text-secondary);
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  
+  /* SIGNATURE BREW */
+  .brew-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+  }
+  .brew-card {
+  background: linear-gradient(180deg, var(--bg-secondary), var(--bg-primary));
+  border: 1px solid rgba(212, 168, 87, 0.15);
+  border-radius: 24px; 
+  overflow: hidden;
+  transition: border-color 0.5s, box-shadow 0.5s;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0);
+  will-change: transform;
+}
+.brew-card:hover {
+  border-color: rgba(212, 168, 87, 0.4);
+  box-shadow: 0 30px 80px rgba(212, 168, 87, 0.15);
+}
+
+/* Inner wrapper untuk content jadi tetap flat */
+.brew-card .brew-image,
+.brew-card .brew-content {
+  transform: translateZ(0);
+}
+  .brew-image {
+    width: 100%; aspect-ratio: 4/3;
+    background-size: cover; background-position: center;
+    position: relative; overflow: hidden;
+  }
+  .brew-image::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(15, 13, 11, 0.7) 100%);
+  }
+  .brew-tag {
+    position: absolute; top: 16px; right: 16px;
+    background: var(--accent-gold);
+    color: var(--bg-primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem; padding: 6px 14px;
+    border-radius: 9999px; text-transform: uppercase;
+    letter-spacing: 0.1em; z-index: 3;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+  .brew-content { padding: 32px; }
+  .brew-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.875rem; font-weight: 600; margin-bottom: 8px;
+  }
+  .brew-desc {
+    color: var(--text-secondary); font-size: 0.95rem;
+    line-height: 1.6; margin-bottom: 24px; min-height: 60px;
+  }
+  .brew-price {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent-gold); font-size: 1.25rem; font-weight: 500;
+  }
+  
+  /* MENU */
+  .menu-filters {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 48px; justify-content: center;
+  }
+  .filter-btn {
+    background: transparent;
+    border: 1px solid rgba(212, 168, 87, 0.2);
+    color: var(--text-secondary);
+    padding: 10px 24px; border-radius: 9999px;
+    font-size: 0.875rem; cursor: none;
+    transition: all 0.3s; font-family: 'Inter', sans-serif;
+  }
+  .filter-btn.active {
+    background: var(--accent-gold);
+    color: var(--bg-primary); border-color: var(--accent-gold);
+  }
+  .filter-btn:hover:not(.active) {
+    border-color: var(--accent-gold); color: var(--accent-gold);
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px; max-width: 1200px; margin: 0 auto;
+  }
+  .menu-item {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 20px 24px;
+    border: 1px solid rgba(212, 168, 87, 0.1);
+    border-radius: 16px;
+    background: rgba(212, 168, 87, 0.02);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                background 0.3s, 
+                border-color 0.3s;
+    cursor: none;
+  }
+  .menu-item:hover {
+    background: rgba(212, 168, 87, 0.06);
+    border-color: rgba(212, 168, 87, 0.3);
+    transform: translateX(8px);
+  }
+  .menu-item-info h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.375rem; font-weight: 600; margin-bottom: 4px;
+  }
+  .menu-item-info p {
+    color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5;
+  }
+  .menu-item-price {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent-gold); font-size: 1.125rem;
+    font-weight: 500; white-space: nowrap; margin-left: 16px;
+  }
+  
+  /* GALLERY */
+  .gallery-grid { columns: 3; column-gap: 16px; }
+  .gallery-item {
+    break-inside: avoid; margin-bottom: 16px;
+    border-radius: 16px; overflow: hidden;
+    position: relative; background: var(--bg-secondary);
+    border: 1px solid rgba(212, 168, 87, 0.1);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                border-color 0.4s, 
+                box-shadow 0.4s;
+    cursor: none;
+    background-size: cover; background-position: center;
+  }
+  .gallery-item:nth-child(1) { aspect-ratio: 1/1.3; }
+  .gallery-item:nth-child(2) { aspect-ratio: 1/1; }
+  .gallery-item:nth-child(3) { aspect-ratio: 1/1.5; }
+  .gallery-item:nth-child(4) { aspect-ratio: 1/1.2; }
+  .gallery-item:nth-child(5) { aspect-ratio: 1/1.4; }
+  .gallery-item:nth-child(6) { aspect-ratio: 1/1; }
+  .gallery-item::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(15, 13, 11, 0.5) 100%);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .gallery-item:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-gold);
+    box-shadow: 0 20px 60px rgba(212, 168, 87, 0.2);
+  }
+  .gallery-item:hover::after { opacity: 1; }
+  
+  /* EXPERIENCE */
+  .experience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .exp-card {
+    background: rgba(212, 168, 87, 0.04);
+    border: 1px solid rgba(212, 168, 87, 0.15);
+    border-radius: 20px; padding: 40px 32px;
+    text-align: center; 
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                background 0.4s, 
+                border-color 0.4s;
+  }
+  .exp-card:hover {
+    background: rgba(212, 168, 87, 0.08);
+    transform: translateY(-6px);
+    border-color: var(--accent-gold);
+  }
+  .exp-icon { font-size: 3rem; margin-bottom: 16px; display: block; }
+  .exp-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600;
+    margin-bottom: 12px; color: var(--accent-gold);
+  }
+  .exp-desc { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
+  
+  /* RESERVATION */
+  .reservation-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+  }
+  .reservation-form {
+    background: rgba(212, 168, 87, 0.03);
+    border: 1px solid rgba(212, 168, 87, 0.2);
+    border-radius: 24px; padding: 48px;
+    backdrop-filter: blur(20px);
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent-gold);
+    margin-bottom: 8px;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; background: rgba(15, 13, 11, 0.6);
+    border: 1px solid rgba(212, 168, 87, 0.2);
+    border-radius: 12px; padding: 14px 18px;
+    color: var(--text-primary); font-family: 'Inter', sans-serif;
+    font-size: 1rem; transition: all 0.3s; cursor: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--accent-gold);
+    box-shadow: 0 0 0 4px rgba(212, 168, 87, 0.1);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-submit {
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+    color: var(--bg-primary); padding: 16px;
+    border-radius: 12px; font-weight: 600;
+    font-size: 0.875rem; letter-spacing: 0.1em;
+    text-transform: uppercase; border: none;
+    cursor: none; transition: all 0.3s;
+    margin-top: 12px; font-family: 'Inter', sans-serif;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(212, 168, 87, 0.4);
+  }
+  .form-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .reservation-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; margin-bottom: 24px; margin-top: 16px;
+  }
+  .reservation-benefits { list-style: none; margin-top: 32px; }
+  .reservation-benefits li {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 0; color: var(--text-secondary);
+    border-bottom: 1px solid rgba(212, 168, 87, 0.1);
+  }
+  .reservation-benefits li::before {
+    content: '✦'; color: var(--accent-gold); font-size: 1.25rem;
+  }
+  
+  /* Toast notification */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(200px);
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+    color: var(--bg-primary);
+    padding: 16px 32px;
+    border-radius: 16px;
+    font-weight: 600;
+    box-shadow: 0 20px 60px rgba(212, 168, 87, 0.4);
+    z-index: 10000;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 90%;
+  }
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+  
+  /* VISIT US */
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 48px;
+    align-items: start;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .map-container {
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(212, 168, 87, 0.2);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    height: 600px;
+    position: relative;
+    width: 100%;
+  }
+  
+  .map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    filter: invert(0.85) hue-rotate(180deg) saturate(0.6) brightness(0.9);
+    transition: filter 0.3s;
+  }
+  
+  .map-container:hover iframe {
+    filter: invert(0.9) hue-rotate(180deg) saturate(0.7) brightness(1);
+  }
+  
+  .visit-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 20px;
+  }
+  
+  .visit-info-block {
+    margin-bottom: 32px; padding-bottom: 32px;
+    border-bottom: 1px solid rgba(212, 168, 87, 0.15);
+  }
+  .visit-info-block:last-child { border-bottom: none; }
+  .visit-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent-gold);
+    margin-bottom: 8px;
+  }
+  .visit-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; color: var(--text-primary);
+  }
+  .open-status {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(74, 222, 128, 0.1);
+    border: 1px solid rgba(74, 222, 128, 0.3);
+    padding: 6px 16px; border-radius: 9999px;
+    font-size: 0.875rem; color: #4ADE80; margin-top: 8px;
+  }
+  .open-status-dot {
+    width: 8px; height: 8px;
+    background: #4ADE80; border-radius: 50%;
+    box-shadow: 0 0 8px #4ADE80;
+  }
+  .directions-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+    color: var(--bg-primary); padding: 12px 24px;
+    border-radius: 9999px; text-decoration: none;
+    font-weight: 600; font-size: 0.875rem;
+    margin-top: 16px; transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(212, 168, 87, 0.3);
+  }
+  .directions-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(212, 168, 87, 0.5);
+  }
+  
+  /* CONTACT LIST */
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+    background: rgba(212, 168, 87, 0.04);
+    border: 1px solid rgba(212, 168, 87, 0.15);
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                background 0.3s, 
+                border-color 0.3s, 
+                box-shadow 0.3s;
+    cursor: none;
+  }
+  
+  .contact-item:hover {
+    background: rgba(212, 168, 87, 0.1);
+    border-color: var(--accent-gold);
+    transform: translateX(4px);
+    box-shadow: 0 8px 24px rgba(212, 168, 87, 0.15);
+  }
+  
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bg-primary);
+    flex-shrink: 0;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(212, 168, 87, 0.3);
+  }
+  
+  .contact-item:hover .contact-icon {
+    transform: rotate(-5deg) scale(1.05);
+    box-shadow: 0 6px 16px rgba(212, 168, 87, 0.5);
+  }
+  
+  .contact-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .contact-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+  }
+  
+  .contact-value {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+  
+  /* TESTIMONIALS */
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .testimonial-card {
+    background: rgba(212, 168, 87, 0.04);
+    border: 1px solid rgba(212, 168, 87, 0.15);
+    border-radius: 20px; padding: 32px; 
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                background 0.4s, 
+                border-color 0.4s;
+  }
+  .testimonial-card:hover {
+    transform: translateY(-6px);
+    background: rgba(212, 168, 87, 0.08);
+    border-color: var(--accent-gold);
+  }
+  .testimonial-stars {
+    color: var(--accent-gold); font-size: 1.125rem;
+    margin-bottom: 16px; letter-spacing: 4px;
+  }
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; line-height: 1.5;
+    color: var(--text-primary); margin-bottom: 24px;
+    font-style: italic;
+  }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .author-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background-size: cover; background-position: center;
+    border: 2px solid var(--accent-gold);
+  }
+  .author-info h5 { font-weight: 600; margin-bottom: 2px; }
+  .author-info p { font-size: 0.8rem; color: var(--text-muted); }
+  
+  /* NEWSLETTER */
+  .newsletter {
+    text-align: center; max-width: 600px; margin: 0 auto;
+    padding: 80px 32px;
+    background: 
+      radial-gradient(circle at center, rgba(212, 168, 87, 0.1), transparent),
+      rgba(212, 168, 87, 0.03);
+    border: 1px solid rgba(212, 168, 87, 0.2);
+    border-radius: 32px;
+  }
+  .newsletter h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 16px;
+  }
+  .newsletter p { color: var(--text-secondary); margin-bottom: 32px; }
+  .newsletter-form {
+    display: flex; gap: 8px; max-width: 400px; margin: 0 auto;
+  }
+  .newsletter-form input {
+    flex: 1; background: rgba(15, 13, 11, 0.6);
+    border: 1px solid rgba(212, 168, 87, 0.3);
+    border-radius: 9999px; padding: 14px 24px;
+    color: var(--text-primary); font-family: 'Inter', sans-serif;
+    cursor: none;
+  }
+  .newsletter-form input:focus { outline: none; border-color: var(--accent-gold); }
+  .newsletter-form button {
+    background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+    color: var(--bg-primary); padding: 14px 28px;
+    border-radius: 9999px; font-weight: 600; border: none;
+    cursor: none; transition: all 0.3s; font-family: 'Inter', sans-serif;
+  }
+  .newsletter-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(212, 168, 87, 0.4);
+  }
+  
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(212, 168, 87, 0.15);
+    padding: 80px 5% 40px; background: var(--bg-secondary);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; max-width: 1400px; margin: 0 auto 48px;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-style: italic;
+    color: var(--accent-gold); margin-bottom: 16px;
+  }
+  .footer-desc {
+    color: var(--text-secondary); font-size: 0.9rem;
+    line-height: 1.7; max-width: 320px;
+  }
+  
+  .footer-social { display: flex; gap: 12px; margin-top: 24px; }
+  
+  .social-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(212, 168, 87, 0.05);
+    border: 1px solid rgba(212, 168, 87, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    color: var(--text-secondary);
+  }
+  
+  .social-icon svg {
+    transition: transform 0.3s;
+  }
+  
+  .social-icon:hover {
+    background: var(--accent-gold);
+    color: var(--bg-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(212, 168, 87, 0.3);
+    border-color: var(--accent-gold);
+  }
+  
+  .social-icon:hover svg {
+    transform: scale(1.1);
+  }
+  
+  .footer-col h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent-gold);
+    margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    color: var(--text-secondary); font-size: 0.9rem;
+    transition: color 0.3s; text-decoration: none;
+  }
+  .footer-col ul li a:hover { color: var(--accent-gold); }
+  .footer-bottom {
+    max-width: 1400px; margin: 0 auto;
+    padding-top: 32px;
+    border-top: 1px solid rgba(212, 168, 87, 0.1);
+    text-align: center; color: var(--text-muted);
+    font-size: 0.85rem; font-family: 'JetBrains Mono', monospace;
+  }
+  
+  /* REVEAL ANIMATIONS - FIXED with IntersectionObserver */
+  .reveal,
+  [class*="reveal-"] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), 
+                transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity, transform;
+  }
+  
+  .reveal.visible,
+  [class*="reveal-"].visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* Stagger delays */
+  .reveal-1.visible { transition-delay: 0.1s; }
+  .reveal-2.visible { transition-delay: 0.2s; }
+  .reveal-3.visible { transition-delay: 0.3s; }
+  .reveal-4.visible { transition-delay: 0.4s; }
+  .reveal-5.visible { transition-delay: 0.5s; }
+  .reveal-6.visible { transition-delay: 0.6s; }
+  
+  /* Hero gets visible immediately after loader */
+  .hero .reveal,
+  .hero [class*="reveal-"] {
+    transition-delay: 1.6s;
+  }
+  .hero .reveal-2 { transition-delay: 1.8s; }
+  .hero .reveal-3 { transition-delay: 2.0s; }
+  .hero .reveal-4 { transition-delay: 2.2s; }
+  
+  /* Story image floating animation */
+  .story-image {
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+  .story-image.visible {
+    opacity: 1;
+    animation: floatStoryImage 6s ease-in-out 1s infinite;
+  }
+  
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg-primary); }
+  ::-webkit-scrollbar-thumb { background: var(--accent-gold); border-radius: 4px; }
+  
+  /* ACCESSIBILITY: Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    body { cursor: auto; }
+    .cursor-dot, .cursor-glow, .particles { display: none; }
+    .reveal, [class*="reveal-"] {
+      opacity: 1;
+      transform: none;
+    }
+    .story-image {
+      opacity: 1;
+      animation: none;
+      transform: perspective(1000px) rotateY(-5deg);
+    }
+  }
+  
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    body { cursor: auto; }
+    .cursor-dot, .cursor-glow { display: none; }
+    
+    .navbar { padding: 8px 8px 8px 20px; gap: 16px; }
+    .navbar-menu { display: none; }
+    
+    .time-display { 
+      bottom: 20px; right: 5%; padding: 12px 16px;
+    }
+    .time-value { font-size: 1.5rem; }
+    
+    .story-grid, .reservation-grid, .visit-grid {
+      grid-template-columns: 1fr; gap: 48px;
+    }
+    
+    .map-container { height: 350px; }
+    .visit-info { padding-top: 0; }
+    
+    .gallery-grid { columns: 2; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .form-row { grid-template-columns: 1fr; }
+    section { padding: 80px 5%; }
+    .reservation-form { padding: 32px 24px; }
+    
+    body, .filter-btn, .menu-item, .gallery-item, .story-image,
+    .form-group input, .form-group select, .form-group textarea,
+    .form-submit, .newsletter-form input, .newsletter-form button,
+    .contact-item {
+      cursor: auto;
+    }
+    
+    .story-image.visible {
+      animation: none;
+      transform: perspective(1000px) rotateY(0deg);
+    }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-content">
+    <div class="loader-logo">Midnight Roast</div>
+    <div class="loader-text">BREWING THE EXPERIENCE...</div>
+  </div>
+</div>
+
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="particles" id="particles" aria-hidden="true"></div>
+
+<nav class="navbar" aria-label="Main navigation">
+  <div class="navbar-logo">Midnight Roast</div>
+  <div class="navbar-menu">
+    <a href="#story">Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#visit">Visit</a>
+  </div>
+  <a href="#reservation" class="navbar-cta" aria-label="Reserve a table">Reserve Table</a>
+</nav>
+
+<main id="main-content">
+
+<section class="hero" aria-label="Hero section">
+  <div class="hero-bg" role="img" aria-label="Cozy cafe interior atmosphere"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  
+  <div class="hero-content">
+    <div class="hero-badge reveal">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>OPEN 24/7 · KEMANG, JAKARTA</span>
+    </div>
+    <h1 class="hero-title reveal-2">
+      Slow Brew.<br>
+      <span class="italic-gold">Deep Thoughts.</span>
+    </h1>
+    <p class="hero-subtitle reveal-3">
+      Your late-night sanctuary in Kemang. Where specialty coffee meets atmospheric ambience, designed for creators, writers, and curious minds who seek depth in every sip.
+    </p>
+    <div class="hero-buttons reveal-4">
+      <a href="#reservation" class="btn-primary" aria-label="Reserve a table now">Reserve a Table <span aria-hidden="true">→</span></a>
+      <a href="#menu" class="btn-secondary">Explore Menu</a>
+    </div>
+  </div>
+  
+  <div class="time-display reveal-4" aria-live="polite">
+    <div class="time-label">JAKARTA · NOW</div>
+    <div class="time-value" id="timeValue">--:--</div>
+    <div class="time-status"><span class="open-dot" aria-hidden="true"></span>OPEN · ALWAYS</div>
+  </div>
+</section>
+
+<section id="story" aria-labelledby="story-title">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-image" role="img" aria-label="Hand crafting specialty coffee"></div>
+      <div>
+        <span class="section-label reveal">Our Story</span>
+        <h2 id="story-title" class="section-title reveal-2">
+          Brewed in <span class="italic-gold">Darkness</span>,<br>Served with Soul
+        </h2>
+        <p class="reveal-3" style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.7; margin-bottom: 16px;">
+          Born from a love of late-night conversations and meticulously crafted coffee, Midnight Roast was created for those who find inspiration in the quiet hours. We source single-origin beans from Indonesia's finest farms, roasted in small batches to bring out the depth and character that make every cup an experience.
+        </p>
+        <blockquote class="quote-block reveal-4">
+          "Coffee is not just a drink. It's a moment. A ritual. A pause in the chaos of life where ideas come alive."
+          <div class="quote-author">— Aji Pratama, Founder</div>
+        </blockquote>
+        <div class="story-stats reveal-5">
+          <div class="stat-item"><div class="stat-number">2020</div><div class="stat-label">Founded</div></div>
+          <div class="stat-item"><div class="stat-number">24/7</div><div class="stat-label">Open Hours</div></div>
+          <div class="stat-item"><div class="stat-number">50+</div><div class="stat-label">Coffee Variants</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="signature" aria-labelledby="signature-title">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label reveal">Signature Brews</span>
+      <h2 id="signature-title" class="section-title reveal-2">The <span class="italic-gold">Essential</span> Selection</h2>
+      <p class="section-subtitle reveal-3">Our most beloved creations, crafted with care and served with intention.</p>
+    </div>
+    
+    <div class="brew-grid">
+      <article class="brew-card reveal">
+        <div class="brew-image" role="img" aria-label="Midnight Espresso" style="background-image: url('https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=600&q=80');">
+          <span class="brew-tag">Bestseller</span>
+        </div>
+        <div class="brew-content">
+          <h3 class="brew-name">Midnight Espresso</h3>
+          <p class="brew-desc">Bold double shot from house-roasted beans. Dark, intense, and unapologetic.</p>
+          <div class="brew-price">Rp 28.000</div>
+        </div>
+      </article>
+      
+      <article class="brew-card reveal-2">
+        <div class="brew-image" role="img" aria-label="Velvet Latte" style="background-image: url('https://images.unsplash.com/photo-1561882468-9110e03e0f78?w=600&q=80');">
+          <span class="brew-tag">House Special</span>
+        </div>
+        <div class="brew-content">
+          <h3 class="brew-name">Velvet Latte</h3>
+          <p class="brew-desc">Silky steamed milk meets our signature espresso. Topped with warm cinnamon dust.</p>
+          <div class="brew-price">Rp 38.000</div>
+        </div>
+      </article>
+      
+      <article class="brew-card reveal-3">
+        <div class="brew-image" role="img" aria-label="Gayo Pour Over" style="background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80');">
+          <span class="brew-tag">Single Origin</span>
+        </div>
+        <div class="brew-content">
+          <h3 class="brew-name">Gayo Pour Over</h3>
+          <p class="brew-desc">Aceh's finest, brewed slowly. Notes of dark chocolate, citrus, and earth.</p>
+          <div class="brew-price">Rp 45.000</div>
+        </div>
+      </article>
+      
+      <article class="brew-card reveal-4">
+        <div class="brew-image" role="img" aria-label="Honey Cortado" style="background-image: url('https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600&q=80');">
+          <span class="brew-tag">New</span>
+        </div>
+        <div class="brew-content">
+          <h3 class="brew-name">Honey Cortado</h3>
+          <p class="brew-desc">Espresso balanced with steamed milk and a touch of local honey. Smooth perfection.</p>
+          <div class="brew-price">Rp 42.000</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="menu" aria-labelledby="menu-title">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label reveal">Full Menu</span>
+      <h2 id="menu-title" class="section-title reveal-2">Crafted with <span class="italic-gold">Intention</span></h2>
+    </div>
+    
+    <div class="menu-filters reveal-3" role="tablist" aria-label="Menu category filters">
+      <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="filter-btn" data-filter="coffee" role="tab" aria-selected="false">Coffee</button>
+      <button class="filter-btn" data-filter="tea" role="tab" aria-selected="false">Tea</button>
+      <button class="filter-btn" data-filter="food" role="tab" aria-selected="false">Food</button>
+      <button class="filter-btn" data-filter="pastry" role="tab" aria-selected="false">Pastry</button>
+    </div>
+    
+    <div class="menu-grid" id="menuGrid" role="list">
+      <div class="menu-item reveal" data-category="coffee" role="listitem"><div class="menu-item-info"><h4>Americano</h4><p>Espresso shots with hot water</p></div><div class="menu-item-price">25K</div></div>
+      <div class="menu-item reveal" data-category="coffee" role="listitem"><div class="menu-item-info"><h4>Cappuccino</h4><p>Espresso, steamed milk, foam art</p></div><div class="menu-item-price">35K</div></div>
+      <div class="menu-item reveal-2" data-category="coffee" role="listitem"><div class="menu-item-info"><h4>Flat White</h4><p>Double ristretto, microfoam milk</p></div><div class="menu-item-price">38K</div></div>
+      <div class="menu-item reveal-2" data-category="coffee" role="listitem"><div class="menu-item-info"><h4>Mocha</h4><p>Espresso, dark chocolate, steamed milk</p></div><div class="menu-item-price">42K</div></div>
+      <div class="menu-item reveal-3" data-category="tea" role="listitem"><div class="menu-item-info"><h4>Earl Grey</h4><p>Classic bergamot black tea</p></div><div class="menu-item-price">28K</div></div>
+      <div class="menu-item reveal-3" data-category="tea" role="listitem"><div class="menu-item-info"><h4>Matcha Latte</h4><p>Premium Japanese matcha, oat milk</p></div><div class="menu-item-price">42K</div></div>
+      <div class="menu-item reveal-4" data-category="tea" role="listitem"><div class="menu-item-info"><h4>Chamomile Honey</h4><p>Soothing chamomile with local honey</p></div><div class="menu-item-price">32K</div></div>
+      <div class="menu-item reveal-4" data-category="food" role="listitem"><div class="menu-item-info"><h4>Avocado Toast</h4><p>Sourdough, avocado, poached egg, chili</p></div><div class="menu-item-price">55K</div></div>
+      <div class="menu-item reveal-5" data-category="food" role="listitem"><div class="menu-item-info"><h4>Truffle Pasta</h4><p>Fettuccine, truffle oil, parmesan</p></div><div class="menu-item-price">85K</div></div>
+      <div class="menu-item reveal-5" data-category="food" role="listitem"><div class="menu-item-info"><h4>Beef Sandwich</h4><p>Slow-cooked beef, caramelized onion</p></div><div class="menu-item-price">75K</div></div>
+      <div class="menu-item reveal-6" data-category="pastry" role="listitem"><div class="menu-item-info"><h4>Almond Croissant</h4><p>Buttery, flaky, with almond cream</p></div><div class="menu-item-price">32K</div></div>
+      <div class="menu-item reveal-6" data-category="pastry" role="listitem"><div class="menu-item-info"><h4>Dark Chocolate Cake</h4><p>70% Belgian chocolate, served warm</p></div><div class="menu-item-price">45K</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" aria-labelledby="gallery-title">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label reveal">Ambience</span>
+      <h2 id="gallery-title" class="section-title reveal-2">Where <span class="italic-gold">Moments</span><br>Become Memories</h2>
+    </div>
+    <div class="gallery-grid" role="list">
+      <div class="gallery-item reveal" role="img" aria-label="Cafe ambience photo 1" style="background-image: url('https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=600&q=80');"></div>
+      <div class="gallery-item reveal-2" role="img" aria-label="Cafe ambience photo 2" style="background-image: url('https://images.unsplash.com/photo-1481833761820-0509d3217039?w=600&q=80');"></div>
+      <div class="gallery-item reveal-3" role="img" aria-label="Cafe ambience photo 3" style="background-image: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=80');"></div>
+      <div class="gallery-item reveal-4" role="img" aria-label="Cafe ambience photo 4" style="background-image: url('https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=600&q=80');"></div>
+      <div class="gallery-item reveal-5" role="img" aria-label="Cafe ambience photo 5" style="background-image: url('https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=600&q=80');"></div>
+      <div class="gallery-item reveal-6" role="img" aria-label="Cafe ambience photo 6" style="background-image: url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=600&q=80');"></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" aria-labelledby="experience-title">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label reveal">The Experience</span>
+      <h2 id="experience-title" class="section-title reveal-2">More Than Just <span class="italic-gold">Coffee</span></h2>
+    </div>
+    <div class="experience-grid">
+      <div class="exp-card reveal"><span class="exp-icon" aria-hidden="true">🕛</span><h3 class="exp-title">Open 24/7</h3><p class="exp-desc">Day or night, we're here for your moments of inspiration.</p></div>
+      <div class="exp-card reveal-2"><span class="exp-icon" aria-hidden="true">📚</span><h3 class="exp-title">Book Library</h3><p class="exp-desc">Over 1000 curated books to accompany your coffee.</p></div>
+      <div class="exp-card reveal-3"><span class="exp-icon" aria-hidden="true">⚡</span><h3 class="exp-title">Free WiFi</h3><p class="exp-desc">Fast internet & power outlets at every table.</p></div>
+      <div class="exp-card reveal-4"><span class="exp-icon" aria-hidden="true">🎵</span><h3 class="exp-title">Vinyl Lounge</h3><p class="exp-desc">Curated playlists on vinyl, every single night.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reservation" aria-labelledby="reservation-title">
+  <div class="container">
+    <div class="reservation-grid">
+      <div class="reservation-info">
+        <span class="section-label reveal">Reservation</span>
+        <h3 id="reservation-title" class="reveal-2">Reserve Your <span style="color: var(--accent-gold); font-style: italic;">Moment</span></h3>
+        <p class="reveal-3" style="color: var(--text-secondary); font-size: 1.05rem; line-height: 1.7;">
+          Skip the wait and ensure your perfect spot. Whether it's a quiet corner for writing or a cozy table for two, we'll have it ready.
+        </p>
+        <ul class="reservation-benefits reveal-4">
+          <li>Guaranteed seating during peak hours</li>
+          <li>Choose your favorite spot in advance</li>
+          <li>Special requests accommodated</li>
+          <li>Welcome drink included</li>
+        </ul>
+      </div>
+      
+      <form class="reservation-form reveal-3" id="reservationForm" aria-label="Table reservation form" novalidate>
+        <div class="form-group">
+          <label for="res-name">Your Name</label>
+          <input type="text" id="res-name" name="name" placeholder="John Doe" required aria-required="true">
+        </div>
+        <div class="form-group">
+          <label for="res-phone">WhatsApp Number</label>
+          <input type="tel" id="res-phone" name="phone" placeholder="+62 812-3456-7890" required aria-required="true">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="res-date">Date</label>
+            <input type="date" id="res-date" name="date" required aria-required="true">
+          </div>
+          <div class="form-group">
+            <label for="res-time">Time</label>
+            <input type="time" id="res-time" name="time" required aria-required="true">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="res-guests">Number of Guests</label>
+          <select id="res-guests" name="guests" required aria-required="true">
+            <option value="">Select guests</option>
+            <option value="1 Person">1 Person</option>
+            <option value="2 People">2 People</option>
+            <option value="3 People">3 People</option>
+            <option value="4 People">4 People</option>
+            <option value="5+ People">5+ People</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="res-request">Special Request (Optional)</label>
+          <textarea id="res-request" name="request" rows="3" placeholder="Quiet corner, near window, etc."></textarea>
+        </div>
+        <button type="submit" class="form-submit" id="submitBtn">
+          <span id="submitText">Send via WhatsApp</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="visit" aria-labelledby="visit-title">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label reveal">Visit Us</span>
+      <h2 id="visit-title" class="section-title reveal-2">Find Your Way to the <span class="italic-gold">Quiet</span></h2>
+    </div>
+    
+    <div class="visit-grid">
+      <div class="map-container reveal">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.395547688524!2d106.81368907499243!3d-6.262744993734659!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f1eb1f2c1f7d%3A0x2e8c9c5e8e8e8e8e!2sKemang%2C%20Jakarta%20Selatan!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid"
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Midnight Roast Location Map">
+        </iframe>
+      </div>
+      
+      <div class="visit-info">
+        <div class="visit-info-block reveal-2">
+          <div class="visit-label">Address</div>
+          <div class="visit-value">Jl. Kemang Raya No. 23<br>Jakarta Selatan 12730</div>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=Kemang+Jakarta+Selatan" target="_blank" rel="noopener noreferrer" class="directions-btn" aria-label="Get directions to Midnight Roast">
+            Get Directions <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        
+        <div class="visit-info-block reveal-3">
+          <div class="visit-label">Hours</div>
+          <div class="visit-value">Open 24 Hours, 7 Days</div>
+          <div class="open-status">
+            <span class="open-status-dot" aria-hidden="true"></span> OPEN NOW
+          </div>
+        </div>
+        
+        <div class="visit-info-block reveal-4">
+          <div class="visit-label">Contact</div>
+          <div class="contact-list">
+            <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="contact-item" aria-label="Contact via WhatsApp">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                </svg>
+              </div>
+              <div class="contact-text">
+                <span class="contact-label">WhatsApp</span>
+                <span class="contact-value">+62 812-3456-7890</span>
+              </div>
+            </a>
+            
+            <a href="mailto:hello@midnightroast.id" class="contact-item" aria-label="Send email to Midnight Roast">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </div>
+              <div class="contact-text">
+                <span class="contact-label">Email</span>
+                <span class="contact-value">hello@midnightroast.id</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" aria-labelledby="testimonials-title">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label reveal">Voices</span>
+      <h2 id="testimonials-title" class="section-title reveal-2">Words from <span class="italic-gold">Regulars</span></h2>
+    </div>
+    
+    <div class="testimonial-grid">
+      <article class="testimonial-card reveal">
+        <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote class="testimonial-quote">"Best place to escape the city noise. The Gayo pour over is unmatched, and the late-night vibe is perfect for writing."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar" role="img" aria-label="Maya Sari" style="background-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80');"></div>
+          <div class="author-info"><h5>Maya Sari</h5><p>Writer · Regular since 2021</p></div>
+        </div>
+      </article>
+      <article class="testimonial-card reveal-2">
+        <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote class="testimonial-quote">"I've been WFH-ing here every week. The coffee is incredible, the wifi is fast, and the ambience makes me 10x more productive."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar" role="img" aria-label="Reza Pratama" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80');"></div>
+          <div class="author-info"><h5>Reza Pratama</h5><p>Designer · Coffee Enthusiast</p></div>
+        </div>
+      </article>
+      <article class="testimonial-card reveal-3">
+        <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote class="testimonial-quote">"Found my favorite reading spot. The library selection is curated beautifully, and the staff treats you like family."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar" role="img" aria-label="Aisyah Rahman" style="background-image: url('https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80');"></div>
+          <div class="author-info"><h5>Aisyah Rahman</h5><p>Bookworm · Loyal Customer</p></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="newsletter-title">
+  <div class="container">
+    <div class="newsletter reveal">
+      <h3 id="newsletter-title">Join the <span style="color: var(--accent-gold); font-style: italic;">Midnight Club</span></h3>
+      <p>Get exclusive perks, new menu alerts, and 20% off your next visit.</p>
+      <form class="newsletter-form" id="newsletterForm" aria-label="Newsletter subscription">
+        <input type="email" id="newsletter-email" name="email" placeholder="your@email.com" required aria-required="true" aria-label="Your email address">
+        <button type="submit">Join</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer aria-label="Site footer">
+  <div class="footer-grid">
+    <div class="reveal">
+      <div class="footer-logo">Midnight Roast</div>
+      <p class="footer-desc">Late-night coffee sanctuary in Kemang. Where specialty coffee meets atmospheric ambience.</p>
+      <div class="footer-social" aria-label="Social media links">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Follow on Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+          </svg>
+        </a>
+        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Follow on Twitter/X">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Follow on Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+          </svg>
+        </a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Follow on TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true">
+            <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col reveal-2">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#experience">Experience</a></li>
+      </ul>
+    </div>
+    <div class="footer-col reveal-3">
+      <h4>Visit</h4>
+      <ul>
+        <li><a href="#visit">Location</a></li>
+        <li><a href="#reservation">Reserve</a></li>
+        <li><a href="#">Order Online</a></li>
+        <li><a href="#">Events</a></li>
+      </ul>
+    </div>
+    <div class="footer-col reveal-4">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+6281234567890">+62 812-3456-7890</a></li>
+        <li><a href="mailto:hello@midnightroast.id">hello@midnightroast.id</a></li>
+        <li><a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+        <li><a href="#">Press Kit</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2024 MIDNIGHT ROAST · KEMANG, JAKARTA · BREWED WITH LOVE</div>
+</footer>
+
+<!-- Toast notification -->
+<div class="toast" id="toast" role="alert" aria-live="polite">
+  <span id="toastMessage">Success!</span>
+</div>
+
+<script>
+  // ===== CONFIG =====
+  const WHATSAPP_NUMBER = '6281234567890'; // Ganti dengan nomor cafe asli
+  
+  // ===== LOADER =====
+  window.addEventListener('load', () => {
+    setTimeout(() => { 
+      document.getElementById('loader').classList.add('hidden'); 
+      // Trigger reveal for hero elements
+      document.querySelectorAll('.hero .reveal, .hero [class*="reveal-"]').forEach(el => {
+        el.classList.add('visible');
+      });
+    }, 1500);
+  });
+  
+  // ===== CUSTOM CURSOR =====
+  const cursorDot = document.getElementById('cursorDot');
+  const cursorGlow = document.getElementById('cursorGlow');
+  const isMobile = window.innerWidth <= 768;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  
+  if (!isMobile && !prefersReducedMotion) {
+    document.addEventListener('mousemove', (e) => {
+      cursorDot.style.left = e.clientX + 'px';
+      cursorDot.style.top = e.clientY + 'px';
+      cursorGlow.style.left = e.clientX + 'px';
+      cursorGlow.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('a, button, input, select, textarea, .story-image, .brew-card, .gallery-item').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursorDot.style.transform = 'translate(-50%, -50%) scale(2.5)';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursorDot.style.transform = 'translate(-50%, -50%) scale(1)';
+      });
+    });
+  }
+  
+  // ===== SCROLL PROGRESS =====
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        const winScroll = document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.getElementById('scrollProgress').style.width = scrolled + '%';
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+  
+  // ===== PARTICLES =====
+  if (!prefersReducedMotion) {
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 15 + 's';
+      particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+      particlesContainer.appendChild(particle);
+    }
+  }
+  
+  // ===== SMOOTH SCROLL with Lenis =====
+  window.addEventListener('load', () => {
+    if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      });
+      function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) lenis.scrollTo(target);
+        });
+      });
+    } else {
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+  });
+  
+  // ===== LIVE TIME =====
+  function updateTime() {
+    const now = new Date();
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('timeValue').textContent = `${hours}:${minutes}`;
+  }
+  updateTime();
+  setInterval(updateTime, 60000);
+  
+  // ===== MENU FILTER =====
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const menuItems = document.querySelectorAll('.menu-item');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      
+      const filter = btn.dataset.filter;
+      menuItems.forEach(item => {
+        if (filter === 'all' || item.dataset.category === filter) {
+          item.style.display = 'flex';
+          setTimeout(() => item.style.opacity = '1', 50);
+        } else {
+          item.style.opacity = '0';
+          setTimeout(() => item.style.display = 'none', 300);
+        }
+      });
+    });
+  });
+  
+  // ===== INTERSECTION OBSERVER for REVEAL =====
+  const observerOptions = {
+    threshold: 0.15,
+    rootMargin: '0px 0px -50px 0px'
+  };
+  
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+  
+  // Observe all reveal elements except those in hero (handled separately after loader)
+  document.querySelectorAll('.reveal, [class*="reveal-"]').forEach(el => {
+    if (!el.closest('.hero')) {
+      revealObserver.observe(el);
+    }
+  });
+  
+  // Story image observer
+  const storyImage = document.querySelector('.story-image');
+  if (storyImage) {
+    revealObserver.observe(storyImage);
+  }
+  
+  // ===== TOAST NOTIFICATION =====
+  function showToast(message, duration = 3500) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastMessage').textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), duration);
+  }
+  
+  // ===== RESERVATION FORM => WhatsApp =====
+  document.getElementById('reservationForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const submitBtn = document.getElementById('submitBtn');
+    const submitText = document.getElementById('submitText');
+    
+    // Validate
+    const name = document.getElementById('res-name').value.trim();
+    const phone = document.getElementById('res-phone').value.trim();
+    const date = document.getElementById('res-date').value;
+    const time = document.getElementById('res-time').value;
+    const guests = document.getElementById('res-guests').value;
+    const request = document.getElementById('res-request').value.trim();
+    
+    if (!name || !phone || !date || !time || !guests) {
+      showToast('⚠️ Please fill in all required fields');
+      return;
+    }
+    
+    // Format date nicely
+    const dateObj = new Date(date);
+    const formattedDate = dateObj.toLocaleDateString('id-ID', { 
+      weekday: 'long', 
+      year: 'numeric', 
+      month: 'long', 
+      day: 'numeric' 
+    });
+    
+    // Build WhatsApp message
+    const message = `*🌙 RESERVASI MIDNIGHT ROAST*
+
+Halo Midnight Roast! Saya ingin reservasi meja:
+
+👤 *Nama:* ${name}
+📱 *WhatsApp:* ${phone}
+📅 *Tanggal:* ${formattedDate}
+⏰ *Jam:* ${time}
+👥 *Jumlah Tamu:* ${guests}${request ? `\n📝 *Request:* ${request}` : ''}
+
+Mohon konfirmasi ketersediaannya. Terima kasih! ☕`;
+    
+    // Loading state
+    submitBtn.disabled = true;
+    submitText.textContent = 'Opening WhatsApp...';
+    
+    // Open WhatsApp
+    setTimeout(() => {
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank');
+      
+      showToast('✨ Reservation sent! Check your WhatsApp.');
+      
+      // Reset
+      submitBtn.disabled = false;
+      submitText.textContent = 'Send via WhatsApp';
+      this.reset();
+    }, 800);
+  });
+  
+  // ===== NEWSLETTER FORM =====
+  document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('newsletter-email').value.trim();
+    
+    if (!email) {
+      showToast('⚠️ Please enter your email');
+      return;
+    }
+    
+    // Simulate API call (in production: connect to Mailchimp/ConvertKit/etc)
+    showToast('✨ Welcome to the Midnight Club! Check your email.');
+    this.reset();
+  });
+  
+  // ===== SET MIN DATE TO TODAY =====
+  const dateInput = document.getElementById('res-date');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+  }
+  
+// ===== SUBTLE CARD TILT (3D effect on brew cards) =====
+if (!isMobile && !prefersReducedMotion) {
+  document.querySelectorAll('.brew-card').forEach(card => {
+    let rafId = null;
+    
+    card.addEventListener('mouseenter', () => {
+      card.style.transition = 'transform 0.1s ease-out, border-color 0.5s, box-shadow 0.5s';
+    });
+    
+    card.addEventListener('mousemove', (e) => {
+      if (rafId) cancelAnimationFrame(rafId);
+      
+      rafId = requestAnimationFrame(() => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px) scale(1.02)`;
+      });
+    });
+    
+    card.addEventListener('mouseleave', () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      card.style.transition = 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.5s, box-shadow 0.5s';
+      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0) scale(1)';
+    });
+  });
+}
+</script>
+
+</body>
+</html>
